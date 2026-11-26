@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Start Quiz | QuizMaster{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h1>Challenge Your Mind</h1>
+  <p class="subtitle">Pick a category, configure questions, and test your knowledge.</p>
+
+  <form action="/quiz" method="GET">
+    <div class="form-group">
+      <label for="category">Select Category</label>
+      <select id="category" name="category">
+        <option value="All">All Categories ({{ total_questions }} questions)</option>
+        {% for cat in categories %}
+          <option value="{{ cat.name }}">{{ cat.name }} ({{ cat.count }} questions)</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="count">Number of Questions</label>
+      <input type="number" id="count" name="count" min="1" max="{{ total_questions }}" value="5">
+    </div>
+
+    <button type="submit" class="btn">Start Quiz Now</button>
+  </form>
+</div>
+{% endblock %}

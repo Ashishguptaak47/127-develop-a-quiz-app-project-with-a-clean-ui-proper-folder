@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Active Quiz | QuizMaster{% endblock %}
+
+{% block content %}
+<div id="quiz-box" class="card">
+  <div class="meta-bar">
+    <span id="category-badge" class="badge">General</span>
+    <span>Question <strong id="current-step">1</strong> of <span id="total-step">5</span></span>
+  </div>
+
+  <div class="progress-container">
+    <div class="progress-bar-bg">
+      <div id="progress-bar" class="progress-bar"></div>
+    </div>
+  </div>
+
+  <div id="question-text" class="question-text">Loading question...</div>
+  <div id="options-container" class="options-grid"></div>
+
+  <button id="next-btn" class="btn" disabled>Next Question</button>
+</div>
+
+<div id="result-box" class="card" style="display: none;"></div>
+
+<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+{% endblock %}
